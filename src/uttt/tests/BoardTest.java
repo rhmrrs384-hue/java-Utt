@@ -105,6 +105,7 @@ public class BoardTest {
     }
 
     // no more moves possible :
+    @Test
     public void nomoremovespossible() {
         board.setMarkAt(Symbol.CROSS, 3);
         assertFalse(board.isMovePossible(3));
@@ -127,6 +128,11 @@ public class BoardTest {
     public void smallarrayexception() {
         MarkInterface[] invalarray = new MarkInterface[5];
         board.setMarks(invalarray);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nullarrayexception() {
+        board.setMarks(null);
     }
 
     // horizontal line win
@@ -194,6 +200,42 @@ public class BoardTest {
         board.setMarkAt(Symbol.CROSS, 4);
         board.setMarkAt(Symbol.CROSS, 6);
         assertEquals(Symbol.CROSS, board.getWinner());
+    }
+
+    @Test
+    public void secnddrawwin() {
+        board.setMarkAt(Symbol.CROSS, 3);
+        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(Symbol.CROSS, 5);
+        assertTrue(board.isClosed());
+        assertEquals(Symbol.CROSS, board.getWinner());
+    }
+
+    @Test
+    public void thrddrawwin() {
+        board.setMarkAt(Symbol.CROSS, 6);
+        board.setMarkAt(Symbol.CROSS, 7);
+        board.setMarkAt(Symbol.CROSS, 8);
+        assertTrue(board.isClosed());
+        assertEquals(Symbol.CROSS, board.getWinner());
+    }
+
+    @Test
+    public void seccolwin() {
+        board.setMarkAt(Symbol.CIRCLE, 1);
+        board.setMarkAt(Symbol.CIRCLE, 4);
+        board.setMarkAt(Symbol.CIRCLE, 7);
+        assertTrue(board.isClosed());
+        assertEquals(Symbol.CIRCLE, board.getWinner());
+    }
+
+    @Test
+    public void thrdcolwin() {
+        board.setMarkAt(Symbol.CIRCLE, 2);
+        board.setMarkAt(Symbol.CIRCLE, 5);
+        board.setMarkAt(Symbol.CIRCLE, 8);
+        assertTrue(board.isClosed());
+        assertEquals(Symbol.CIRCLE, board.getWinner());
     }
 
     @Test
