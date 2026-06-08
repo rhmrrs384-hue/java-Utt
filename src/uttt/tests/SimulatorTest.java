@@ -145,6 +145,33 @@ public class SimulatorTest {
     }
 
     @Test
+    public void returnstrueandposcorrect() {
+        boolean result = simulator.setMarkAt(Symbol.CROSS, 2, 5);
+
+        assertTrue(result);
+
+        assertNotNull(simulator.getBoards());
+        assertEquals(Symbol.CROSS, simulator.getBoards()[2].getMarks()[5].getSymbol());
+    }
+
+    @Test
+    public void invalidmovesnegativeoneetup() {
+
+        assertTrue(simulator.setMarkAt(Symbol.CROSS, 0, 4));
+
+        boolean overwriteResult = simulator.setMarkAt(Symbol.CIRCLE, 0, 4);
+        assertFalse(overwriteResult);
+
+        assertEquals(Symbol.CROSS, simulator.getBoards()[0].getMarks()[4].getSymbol());
+
+        boolean wrongBoardResult = simulator.setMarkAt(Symbol.CIRCLE, 1, 0);
+        assertFalse(wrongBoardResult);
+
+        assertEquals(Symbol.EMPTY, simulator.getBoards()[1].getMarks()[0].getSymbol());
+
+    }
+
+    @Test
     public void wholegamewon() {
         BoardInterface[] boards = new BoardInterface[9];
         for (int i = 0; i < 9; i++) {

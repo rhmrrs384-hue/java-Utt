@@ -247,6 +247,45 @@ public class BoardTest {
     }
 
     @Test
+    public void correctlyupdates() {
+        MarkInterface[] validMarks = new MarkInterface[9];
+        for (int i = 0; i < 9; i++) {
+            // Fill with a mix of symbols to ensure it copies properly
+            Symbol sym = (i % 2 == 0) ? Symbol.CROSS : Symbol.CIRCLE;
+            validMarks[i] = UTTTFactory.createMark(sym, i);
+        }
+
+        board.setMarks(validMarks);
+
+        MarkInterface[] boardMarks = board.getMarks();
+        assertNotNull(boardMarks);
+        assertEquals(9, boardMarks.length);
+        for (int i = 0; i < 9; i++) {
+            Symbol expectedSymbol = (i % 2 == 0) ? Symbol.CROSS : Symbol.CIRCLE;
+            assertEquals(expectedSymbol, boardMarks[i].getSymbol());
+        }
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void exceptionforlargearray() {
+        MarkInterface[] iarray = new MarkInterface[10];
+        for (int i = 0; i < 10; i++) {
+            iarray[i] = UTTTFactory.createMark(Symbol.CROSS, i < 9 ? i : 8);
+        }
+        board.setMarks(iarray);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nullarrayelmentexception() {
+        MarkInterface[] array = new MarkInterface[9];
+        for (int i = 0; i < 9; i++) {
+            array[i] = UTTTFactory.createMark(Symbol.CROSS, i);
+        }
+        array[4] = null; // Put a null element inside a valid length array
+        board.setMarks(array);
+    }
+
+    @Test
     public void boarddrws() {
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CIRCLE, 1);
