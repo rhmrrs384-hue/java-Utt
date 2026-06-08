@@ -1,0 +1,112 @@
+package uttt.tests;
+
+import static org.junit.Assert.*;
+import org.junit.Before;
+import org.junit.Test;
+import uttt.UTTTFactory;
+import uttt.game.BoardInterface;
+import uttt.game.MarkInterface;
+import uttt.game.SimulatorInterface;
+import uttt.utils.Symbol;
+
+public class SimulatorTest {
+
+    SimulatorInterface simulator;
+
+    @Before
+    public void set() {
+        simulator = UTTTFactory.createSimulator();
+
+        simulator.setCurrentPlayerSymbol(Symbol.CROSS);
+
+    }
+
+    @Test
+    public void gamenotended() {
+        assertFalse(simulator.isGameOver());
+    }
+
+    @Test
+    public void winnernotyet() {
+        assertEquals(Symbol.EMPTY, simulator.getWinner());
+    }
+
+    @Test
+    public void negativeoutofboundboard() {
+        assertEquals(-1, simulator.getIndexNextBoard());
+    }
+
+    @Test
+    public void initialsymbolcorrect() {
+        assertEquals(Symbol.CROSS, simulator.getCurrentPlayerSymbol());
+    }
+
+    @Test
+    public void changingplayertocircle() {
+        simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
+        assertEquals(Symbol.CIRCLE, simulator.getCurrentPlayerSymbol());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nullthrowerException() {
+        simulator.setCurrentPlayerSymbol(null);
+    }
+
+    @Test
+    public void nextboardi() {
+        simulator.setMarkAt(Symbol.CROSS, 4, 2);
+        assertEquals(2, simulator.getIndexNextBoard());
+    }
+
+    public void freetoplayanywhere() {
+        simulator.setIndexNextBoard(-1);
+        assertTrue(simulator.isMovePossible(5));
+    }
+
+    @Test
+    public void notallowedtomoveacctorules() {
+        simulator.setIndexNextBoard(2);
+        assertFalse(simulator.isMovePossible(5));
+    }
+
+    @Test
+    public void movingpossible() {
+        simulator.setIndexNextBoard(3);
+        assertTrue(simulator.isMovePossible(3, 0));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void ninthboardindexnotexist() {
+        simulator.setMarkAt(Symbol.CROSS, 9, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void negativeboardindexnotexist() {
+        simulator.setMarkAt(Symbol.CROSS, -1, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void ninthindexmarknotexist() {
+        simulator.setMarkAt(Symbol.CROSS, 0, 9);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void negativemarkindexnotexist() {
+        simulator.setMarkAt(Symbol.CROSS, 0, -1);
+    }
+
+    public void outofboundboardcanthave() {
+        simulator.setIndexNextBoard(10);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void belownegativeonenotexist() {
+        simulator.setIndexNextBoard(-2);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void exactlynineboards() {
+        BoardInterface[] invalidBoards = new BoardInterface[3];
+        simulator.setBoards(invalidBoards);
+    }
+}
