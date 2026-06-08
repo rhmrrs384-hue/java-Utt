@@ -180,4 +180,35 @@ public class BoardTest {
         assertEquals(Symbol.CROSS, board.getWinner());
     }
 
+    @Test
+    public void antidiagonal() {
+        board.setMarkAt(Symbol.CROSS, 2);
+        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(Symbol.CROSS, 6);
+        assertTrue(board.isClosed());
+    }
+
+    @Test
+    public void antidiagonalcorrectwinner() {
+        board.setMarkAt(Symbol.CROSS, 2);
+        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(Symbol.CROSS, 6);
+        assertEquals(Symbol.CROSS, board.getWinner());
+    }
+
+    @Test
+    public void boarddrws() {
+        board.setMarkAt(Symbol.CROSS, 0);
+        board.setMarkAt(Symbol.CIRCLE, 1);
+        board.setMarkAt(Symbol.CROSS, 2);
+        board.setMarkAt(Symbol.CIRCLE, 3);
+        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(Symbol.CIRCLE, 5);
+        board.setMarkAt(Symbol.CIRCLE, 6);
+        board.setMarkAt(Symbol.CROSS, 7);
+        board.setMarkAt(Symbol.CIRCLE, 8);
+
+        assertTrue(board.isClosed());
+        assertEquals(Symbol.EMPTY, board.getWinner());
+    }
 }

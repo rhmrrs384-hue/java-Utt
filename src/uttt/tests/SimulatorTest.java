@@ -58,6 +58,7 @@ public class SimulatorTest {
         assertEquals(2, simulator.getIndexNextBoard());
     }
 
+    @Test
     public void freetoplayanywhere() {
         simulator.setIndexNextBoard(-1);
         assertTrue(simulator.isMovePossible(5));
@@ -95,6 +96,7 @@ public class SimulatorTest {
         simulator.setMarkAt(Symbol.CROSS, 0, -1);
     }
 
+    @Test(expected = IllegalArgumentException.class)
     public void outofboundboardcanthave() {
         simulator.setIndexNextBoard(10);
     }
@@ -108,5 +110,28 @@ public class SimulatorTest {
     public void exactlynineboards() {
         BoardInterface[] invalidBoards = new BoardInterface[3];
         simulator.setBoards(invalidBoards);
+    }
+
+    @Test
+    public void wholegamewon() {
+        BoardInterface[] boards = new BoardInterface[9];
+        for (int i = 0; i < 9; i++) {
+            boards[i] = UTTTFactory.createBoard();
+        }
+
+        boards[0].setMarkAt(Symbol.CROSS, 0);
+        boards[0].setMarkAt(Symbol.CROSS, 1);
+        boards[0].setMarkAt(Symbol.CROSS, 2);
+        boards[1].setMarkAt(Symbol.CROSS, 0);
+        boards[1].setMarkAt(Symbol.CROSS, 1);
+        boards[1].setMarkAt(Symbol.CROSS, 2);
+        boards[2].setMarkAt(Symbol.CROSS, 0);
+        boards[2].setMarkAt(Symbol.CROSS, 1);
+        boards[2].setMarkAt(Symbol.CROSS, 2);
+
+        simulator.setBoards(boards);
+
+        assertTrue(simulator.isGameOver());
+        assertEquals(Symbol.CROSS, simulator.getWinner());
     }
 }

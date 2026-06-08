@@ -93,5 +93,4 @@ public class MarkTest {
         mark.setSymbol(null);
 
     }
-
 }
