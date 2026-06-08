@@ -239,6 +239,14 @@ public class BoardTest {
     }
 
     @Test
+    public void nomovescanbedone() {
+        board.setMarkAt(Symbol.CROSS, 0);
+        board.setMarkAt(Symbol.CROSS, 1);
+        board.setMarkAt(Symbol.CROSS, 2);
+        assertFalse(board.isMovePossible(5));
+    }
+
+    @Test
     public void boarddrws() {
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CIRCLE, 1);

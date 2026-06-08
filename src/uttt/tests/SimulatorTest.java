@@ -15,9 +15,6 @@ public class SimulatorTest {
     @Before
     public void set() {
         simulator = UTTTFactory.createSimulator();
-
-        simulator.setCurrentPlayerSymbol(Symbol.CROSS);
-
     }
 
     @Test
@@ -109,6 +106,42 @@ public class SimulatorTest {
     public void exactlynineboards() {
         BoardInterface[] invalidBoards = new BoardInterface[3];
         simulator.setBoards(invalidBoards);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nullsymexception() {
+        simulator.setMarkAt(null, 0, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void nullboardsexception() {
+        simulator.setBoards(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void movepossibleexception() {
+        simulator.isMovePossible(-1);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void movepossiblenineborads() {
+        simulator.isMovePossible(9);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void movepossiblenegative() {
+        simulator.isMovePossible(0, -1);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void moveposs() {
+        simulator.isMovePossible(0, 9);
+    }
+
+    @Test
+    public void playerschange() {
+        simulator.setMarkAt(Symbol.CROSS, 0, 0);
+        assertEquals(Symbol.CIRCLE, simulator.getCurrentPlayerSymbol());
     }
 
     @Test
