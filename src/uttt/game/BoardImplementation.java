@@ -17,7 +17,6 @@ public class BoardImplementation implements BoardInterface {
             this.cells[i] = new MarkImplementation(Symbol.EMPTY, i);
 
         }
-
     }
 
     // methods
@@ -27,7 +26,7 @@ public class BoardImplementation implements BoardInterface {
 
     public void setMarks(MarkInterface[] marks) throws IllegalArgumentException {
         for (int i = 0; i < 9; i++) {
-            if (marks[i].getSymbol() == Symbol.EMPTY) {
+            if (marks[i].getSymbol() == null) {
                 throw new IllegalArgumentException("null not right value to enter");
             }
             this.cells[i].setSymbol(marks[i].getSymbol());
