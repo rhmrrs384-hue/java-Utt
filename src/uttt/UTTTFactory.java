@@ -5,6 +5,7 @@ import uttt.game.BoardInterface;
 import uttt.game.MarkImplementation;
 import uttt.game.MarkInterface;
 import uttt.game.PlayerInterface;
+import uttt.game.SimulateImplementation;
 import uttt.game.SimulatorInterface;
 import uttt.game.UserInterface;
 import uttt.ui.GUI;
@@ -39,7 +40,7 @@ public class UTTTFactory {
 	 * @return A Ultimate TicTacToe simulator.
 	 */
 	public static SimulatorInterface createSimulator() {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return new SimulateImplementation();
 	}
 
 	/**
