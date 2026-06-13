@@ -25,6 +25,10 @@ public class BoardImplementation implements BoardInterface {
     }
 
     public void setMarks(MarkInterface[] marks) throws IllegalArgumentException {
+
+        if (marks == null) {
+            throw new IllegalArgumentException("null not right value to enter");
+        }
         for (int i = 0; i < 9; i++) {
             if (marks[i].getSymbol() == null) {
                 throw new IllegalArgumentException("null not right value to enter");
@@ -38,12 +42,19 @@ public class BoardImplementation implements BoardInterface {
         if (symbol == null) {
             throw new IllegalArgumentException("null not right value to enter");
         }
-        if (markIndex > 8 || markIndex < 0) {
-            throw new IllegalArgumentException("value not in range");
+        if (markIndex == null) {
+            throw new IllegalArgumentException("null not right value to enter");
         }
-        if (this.cells[markIndex].getSymbol() == Symbol.EMPTY) {
-            this.cells[markIndex].setSymbol(symbol);
-            return true;
+
+        if (markIndex <= 8 || markIndex >= 0) {
+
+            if (this.cells[markIndex].getSymbol() == Symbol.EMPTY) {
+                this.cells[markIndex].setSymbol(symbol);
+                return true;
+            } else {
+                return false;
+            }
+
         } else {
             return false;
         }
