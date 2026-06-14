@@ -146,7 +146,34 @@ public class SimulateImplementation implements SimulatorInterface {
     }
 
     public Symbol getWinner() {
-        return Symbol.CIRCLE;
+        Symbol winnerSymbol = Symbol.EMPTY;
+        Symbol boardWinnerSymbol = Symbol.EMPTY;
+        Symbol[] winArrSymbols = new Symbol[9];
+
+        for (int i = 0; i < 9; i++) {
+            boardWinnerSymbol = this.boards[i].getWinner();
+            winArrSymbols[i] = boardWinnerSymbol;
+        }
+
+        int[][] winnPattern = { { 0, 1, 2 }, { 3, 4, 5 }, { 6, 7, 8 }, // horr
+                { 0, 3, 6 }, { 1, 4, 7 }, { 2, 5, 8 }, // vert
+                { 0, 4, 8 }, { 2, 4, 6 } }; //
+
+        // outer loop to acces e.g {0,1,2} full one win cond
+        for (int[] i : winnPattern) {
+            if (winArrSymbols[i[0]] == Symbol.CIRCLE && winArrSymbols[i[1]] == Symbol.CIRCLE
+                    && winArrSymbols[i[2]] == Symbol.CIRCLE) {
+                winnerSymbol = Symbol.CIRCLE;
+                break;
+            }
+            if (winArrSymbols[i[0]] == Symbol.CROSS && winArrSymbols[i[1]] == Symbol.CROSS
+                    && winArrSymbols[i[2]] == Symbol.CROSS) {
+                winnerSymbol = Symbol.CROSS;
+                break;
+            }
+        }
+
+        return winnerSymbol;
     }
 
     public void run(PlayerInterface playerOne, PlayerInterface playerTwo, UserInterface ui)

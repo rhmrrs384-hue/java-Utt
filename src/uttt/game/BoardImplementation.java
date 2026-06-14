@@ -54,7 +54,7 @@ public class BoardImplementation implements BoardInterface {
         }
     }
 
-    private boolean whoWon(Symbol symbol) {
+    public boolean whoWon(Symbol symbol) {
         return ((cells[0].getSymbol() == symbol && cells[1].getSymbol() == symbol && cells[2].getSymbol() == symbol) ||
                 (cells[3].getSymbol() == symbol && cells[4].getSymbol() == symbol && cells[5].getSymbol() == symbol) ||
                 (cells[6].getSymbol() == symbol && cells[7].getSymbol() == symbol && cells[8].getSymbol() == symbol) ||
