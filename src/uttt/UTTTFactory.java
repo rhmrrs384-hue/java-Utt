@@ -2,6 +2,7 @@ package uttt;
 
 import uttt.game.BoardImplementation;
 import uttt.game.BoardInterface;
+import uttt.game.HumanPlayerImplementation;
 import uttt.game.MarkImplementation;
 import uttt.game.MarkInterface;
 import uttt.game.PlayerInterface;
@@ -64,7 +65,7 @@ public class UTTTFactory {
 	 *         communicate with the human player to select moves.
 	 */
 	public static PlayerInterface createHumanPlayer(Symbol symbol) {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return new HumanPlayerImplementation(symbol);
 	}
 
 	/**
