@@ -2,6 +2,7 @@ package uttt.game;
 
 import static org.junit.Assert.fail;
 
+import uttt.utils.Move;
 import uttt.utils.Symbol;
 
 public class SimulateImplementation implements SimulatorInterface {
@@ -179,5 +180,29 @@ public class SimulateImplementation implements SimulatorInterface {
     public void run(PlayerInterface playerOne, PlayerInterface playerTwo, UserInterface ui)
             throws IllegalArgumentException {
 
+        if (playerOne == null || playerTwo == null || ui == null) {
+            throw new IllegalArgumentException("cant be null");
+        }
+        ui.updateScreen(this);
+        PlayerInterface current;
+        while (!isGameOver()) {
+            Symbol whosTurnSymbol = this.currentPlayer;
+            if (whosTurnSymbol == Symbol.CROSS) {
+                current = playerOne;
+            } else {
+                current = playerTwo;
+            }
+            Move move = current.getPlayerMove(this, ui);
+            if (move != null) {
+
+                int boardIndex = move.getBoardIndex();
+                int markIndex = move.getMarkIndex();
+                if (isMovePossible(boardIndex, markIndex)) {
+                    setMarkAt(whosTurnSymbol, boardIndex, markIndex);
+                    ui.updateScreen(this);
+                }
+            }
+            ui.showGameOverScreen(getWinner());
+        }
     }
 }
