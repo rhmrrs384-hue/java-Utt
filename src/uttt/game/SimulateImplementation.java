@@ -78,6 +78,9 @@ public class SimulateImplementation implements SimulatorInterface {
         if (symbol != this.currentPlayer) {
             return false;
         }
+        if (isGameOver()) {
+            return false;
+        }
 
         if (!isMovePossible(boardIndex, markIndex)) {
             return false;
@@ -108,7 +111,7 @@ public class SimulateImplementation implements SimulatorInterface {
             return true;
         }
         for (int i = 0; i < 9; i++) {
-            if (!isMovePossible(i)) {
+            if (isMovePossible(i)) {
                 for (int x = 0; x < 9; x++) {
                     if (this.boards[i].isMovePossible(x)) {
                         return false;
@@ -126,7 +129,8 @@ public class SimulateImplementation implements SimulatorInterface {
         if (this.boards[boardIndex].isClosed()) {
             return false;
         }
-        // is the valid board being played on:
+
+        // if a restriction && the board being accessed not meant to be accessed:
         if (this.indexNextBoard != -1 && boardIndex != this.indexNextBoard) {
             return false;
         }
@@ -158,7 +162,7 @@ public class SimulateImplementation implements SimulatorInterface {
 
         int[][] winnPattern = { { 0, 1, 2 }, { 3, 4, 5 }, { 6, 7, 8 }, // horr
                 { 0, 3, 6 }, { 1, 4, 7 }, { 2, 5, 8 }, // vert
-                { 0, 4, 8 }, { 2, 4, 6 } }; //
+                { 0, 4, 8 }, { 2, 4, 6 } }; // diagonal
 
         // outer loop to acces e.g {0,1,2} full one win cond
         for (int[] i : winnPattern) {
@@ -202,7 +206,7 @@ public class SimulateImplementation implements SimulatorInterface {
                     ui.updateScreen(this);
                 }
             }
-            ui.showGameOverScreen(getWinner());
         }
+        ui.showGameOverScreen(getWinner());
     }
 }

@@ -29,10 +29,20 @@ public class BoardImplementation implements BoardInterface {
         if (marks == null) {
             throw new IllegalArgumentException("null not right value to enter");
         }
+        if (marks.length != 9) {
+            throw new IllegalArgumentException("array sixw not right");
+        }
         for (int i = 0; i < 9; i++) {
+            if (marks[i] == null) {
+                throw new IllegalArgumentException("null not right value to enter");
+            }
             if (marks[i].getSymbol() == null) {
                 throw new IllegalArgumentException("null not right value to enter");
             }
+            if (marks[i].getPosition() > 8 || marks[i].getPosition() < 0) {
+                throw new IllegalArgumentException("wrong position");
+            }
+
             this.cells[i].setSymbol(marks[i].getSymbol());
         }
     }
@@ -45,6 +55,9 @@ public class BoardImplementation implements BoardInterface {
 
         if (markIndex > 8 || markIndex < 0) {
             throw new IllegalArgumentException("value not in range");
+        }
+        if (isClosed()) {
+            return false;
         }
         if (this.cells[markIndex].getSymbol() == Symbol.EMPTY) {
             this.cells[markIndex].setSymbol(symbol);
@@ -91,7 +104,7 @@ public class BoardImplementation implements BoardInterface {
             throw new IllegalArgumentException("index not in range");
         }
 
-        if ((cells[markIndex].getSymbol() == Symbol.EMPTY)) {
+        if (cells[markIndex].getSymbol() == Symbol.EMPTY) {
             possible = true;
         }
         if (this.isClosed()) {

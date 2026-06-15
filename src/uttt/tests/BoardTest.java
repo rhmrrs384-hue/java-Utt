@@ -300,4 +300,5 @@ public class BoardTest {
         assertTrue(board.isClosed());
         assertEquals(Symbol.EMPTY, board.getWinner());
     }
+
 }

@@ -193,4 +193,5 @@ public class SimulatorTest {
         assertTrue(simulator.isGameOver());
         assertEquals(Symbol.CROSS, simulator.getWinner());
     }
+
 }
